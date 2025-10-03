@@ -177,8 +177,30 @@ h1 {
   gap: 0.5em;
 }
 
-
+textarea {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 13px;
+  padding: 0.5em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+}
 	
+.submit-button {
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  padding: 0.75em 1.5em;
+  font-size: 1em;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+  background-color: #005a9c;
+}
+
 	
 	
 	
@@ -205,29 +227,35 @@ h1 {
     </div>
 
     <div id="daily" class="tab-content active">
-	<!-- Task 1 -->
-      <div class="task">
-        <div class="left">
-          <div class="row top">1. Daily Email/Teams Review & Backlog Check</div>
-          <div class="row middle users">Assigned to: All Team</div>
-        </div>
-        <div class="right">
-          <div class="row top"></a></div>
-          <div class="row middle">
-      <p>Check all incoming emails/teams messages since the previous day and review backlog messages from:</p>
+	
+<!-- Task 1 -->
+<div class="task">
+  <div class="left">
+    <div class="row top">1. Daily Email/Teams Review & Backlog Check</div>
+    <div class="row middle users">Assigned to: All Team</div>
+    <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="row top"></div>
+    <div class="row middle">
+      <p>Check all incoming emails/Teams messages since the previous day and review backlog messages from:</p>
       <ul>
         <li>Engagement Team</li>
-		<li>Contributors</li>
+        <li>Contributors</li>
         <li>Stakeholders</li>
         <li>Vendors</li>
         <li>Active Desk</li>
       </ul>
       <p>Mailboxes: personal, Schedule</p>
+    </div>
+  </div>
+</div>
 
-          </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
-        </div>
-      </div>
 
 
       <!-- Task 2 -->
@@ -235,6 +263,11 @@ h1 {
         <div class="left">
           <div class="row top">2. Check Not-Matched Email Submissions</div>
           <div class="row middle users">Assigned to: AB, PT, FO</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://scheduleis.iata.org/submissions/emails" target="_blank">Open Email Received Page</a></div>
@@ -248,7 +281,7 @@ h1 {
       </ul>
       <p>If the issue is system-related, escalate to FO.</p>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+         
         </div>
       </div>
 
@@ -257,6 +290,11 @@ h1 {
         <div class="left">
           <div class="row top">3. Check Missing Submissions</div>
           <div class="row middle users">Assigned to: AB, PT</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://scheduleis.iata.org/submissions/calendar?status=missing" target="_blank">Open Missing Submissions</a></div>
@@ -285,7 +323,7 @@ h1 {
         </li>
       </ul>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 
@@ -294,13 +332,18 @@ h1 {
         <div class="left">
           <div class="row top">4. Travel Sky Server</div>
           <div class="row middle users">Assigned to: AB</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://scheduleis.iata.org/submissions/deliveries?keyword=&contributor=&submission=686e6b9951548d5213f4d1ca&submission=684991c30511cd2e3dbdef0a&submission=68252758f30fbc4ea9cbc84c&submission=677d3a37202db854515a37c5&dataFormat=&dataType=&statusOption=&publishStatusOption=&mergeStatusOption=&receivedFrom=2025-09-26T00%3A00%3A00Z" target="_blank">Open TravelSY Submissions</a></div>
           <div class="row middle">
             <p>Retrieve and Match button for missing ones</p>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 
@@ -309,6 +352,11 @@ h1 {
         <div class="left">
           <div class="row top">5. Review SSIM Submissions with Errors(Ready to Publish)</div>
           <div class="row middle users">Assigned to: AB, PT</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://scheduleis.iata.org/submissions/deliveries?keyword=&contributor=&submission=&dataFormat=&dataType=&statusOption=&publishStatusOption=ready-to-publish&mergeStatusOption=&receivedFrom=2025-09-26T00%3A00%3A00Z" target="_blank">Ready To Publish Submissions</a></div>
@@ -328,7 +376,7 @@ h1 {
         <li>If errors persist, add the submission to the Monitoring List</li>
       </ul>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 	  
@@ -337,6 +385,11 @@ h1 {
         <div class="left">
           <div class="row top">6. Submissions Stuck on Ready-to-Merge</div>
           <div class="row middle users">Assigned to: AB, PT, FO</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://scheduleis.iata.org/submissions/deliveries?keyword=&contributor=&submission=&dataFormat=&dataType=&statusOption=&publishStatusOption=&mergeStatusOption=ready-to-merge&receivedFrom=2025-09-26T00%3A00%3A00Z" target="_blank">Ready To Publish Submissions</a></div>
@@ -363,7 +416,7 @@ h1 {
         </li>
       </ul>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 	
@@ -372,6 +425,11 @@ h1 {
         <div class="left">
           <div class="row top">7. ODS-Staging-Fact Dashboard</div>
           <div class="row middle users">Assigned to: FO</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"></a></div>
@@ -384,7 +442,7 @@ h1 {
       <p>Failure: any refresh failure check inbox and manually update</p>
 
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 	
@@ -411,6 +469,11 @@ h1 {
         <div class="left">
           <div class="row top">1. Update Close-Out Comparison Dashboard</div>
           <div class="row middle users">Assigned to: FO</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"></a></div>
@@ -423,7 +486,7 @@ h1 {
       <p>Failure: any refresh failure check inbox and manually update</p>
 
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 	  
@@ -432,6 +495,11 @@ h1 {
         <div class="left">
           <div class="row top">2. Check Close-Out Comparison Dashboard</div>
           <div class="row middle users">Assigned to: AB, PT</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://app.powerbi.com/groups/82f41c44-3fb9-40e8-93e2-28abc8f0d823/reports/c6bc5db2-c167-493d-8e11-02bca8dfdaea/d72915f0ae92a00a2d02?experience=power-bi" target="_blank">Close-Out Comparison Dashboard</a></div>
@@ -447,7 +515,7 @@ h1 {
       </ul>
       <p>If the issue is system-related, escalate to FO.</p>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 	  
@@ -457,6 +525,11 @@ h1 {
         <div class="left">
           <div class="row top">3. Check Distribution Failures</div>
           <div class="row middle users">Assigned to: AB, PT</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://scheduleis.iata.org/distributions/files?fileType=&timeKind=&serviceType=&distributionStatus=failed" target="_blank">Failed Distributions</a></div>
@@ -470,7 +543,7 @@ h1 {
       </ul>
       <p>If the issue is system-related, escalate to FO.</p>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 	  
@@ -480,6 +553,11 @@ h1 {
         <div class="left">
           <div class="row top">4. Check Inbound Schedule Data Journey</div>
           <div class="row middle users">Assigned to: FO, MV</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://app.powerbi.com/groups/82f41c44-3fb9-40e8-93e2-28abc8f0d823/reports/8cd7845d-5a49-4902-9d90-1afbd25816a5/d72915f0ae92a00a2d02?experience=power-bi" target="_blank">Data Quality ODS-Staging-FACT / Flight Radar 24</a></div>
@@ -493,7 +571,7 @@ h1 {
         <li>Incorrect submission configuration</li>
       </ul>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 
@@ -503,6 +581,11 @@ h1 {
         <div class="left">
           <div class="row top">5. Check Database Row Quality</div>
           <div class="row middle users">Assigned to: MV</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://app.powerbi.com/groups/82f41c44-3fb9-40e8-93e2-28abc8f0d823/reports/610835e9-dfc3-49b1-a804-533b0d4fc3d8/509e14d9b87d2db00844?experience=power-bi" target="_blank">Submission Dashboard</a></div>
@@ -520,7 +603,7 @@ h1 {
       </ul>
       <p>Flag any unexpected drops, spikes, or inconsistencies for further investigation.</p>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 
@@ -529,6 +612,11 @@ h1 {
         <div class="left">
           <div class="row top">6. Check Shared Schemas on Snowflake</div>
           <div class="row middle users">Assigned to: MV</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top">Shared Scheams on the SNOWFLAKE</div>
@@ -541,7 +629,7 @@ h1 {
       </ul>
       <p>Ensure all shared objects are refreshed and synchronized.</p>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>
 
@@ -559,6 +647,11 @@ h1 {
         <div class="left">
           <div class="row top">1. Check Airport Standard MCT</div>
           <div class="row middle users">Assigned to: PT</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="https://scheduleis.iata.org/submissions/687fa78e693383b399ef7ee2" target="_blank"> IATA Airport Standards - MCT Submission</a></div>
@@ -572,7 +665,7 @@ h1 {
       </ul>
 
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div> 
 	  
@@ -582,6 +675,11 @@ h1 {
         <div class="left">
           <div class="row top">2. Snowflake - AWS Cost Review</div>
           <div class="row middle users">Assigned to: MV</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="#" target="_blank"> The link of the Cost Report</a></div>
@@ -594,7 +692,7 @@ h1 {
         <li>Inform Bogdan for any inconsistency</li>
       </ul>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>  
 	  
@@ -604,6 +702,11 @@ h1 {
         <div class="left">
           <div class="row top">3. Bugs and Open Tickets (with Active Desk)</div>
           <div class="row middle users">Assigned to: MV</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="#" target="_blank"> Bugs in the Jira</a></div>
@@ -616,7 +719,7 @@ h1 {
         <li>SLA Monitoring</li>
       </ul>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>  
 	  
@@ -626,6 +729,11 @@ h1 {
         <div class="left">
           <div class="row top">4. ScheduleIS Enhancement</div>
           <div class="row middle users">Assigned to: FO, MV</div>
+		      <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
         </div>
         <div class="right">
           <div class="row top"><a href="#" target="_blank"> Link</a></div>
@@ -639,7 +747,7 @@ h1 {
 		<li>SSIM Manuel Check</li>
       </ul>
           </div>
-          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
         </div>
       </div>  
 	  
@@ -649,6 +757,11 @@ h1 {
   <div class="left">
     <div class="row top">5. Industry Notifications</div>
     <div class="row middle users">Assigned to: FO</div>
+	    <div class="row bottom">
+      <label><input type="checkbox"> Task Completed</label>
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes" rows="3" style="width: 95%; resize: vertical;"></textarea>
+    </div>
   </div>
   <div class="right">
     <div class="row top">
@@ -664,19 +777,26 @@ h1 {
         <li>If outdated, immediately update the Reference Data</li>
       </ul>
     </div>
-    <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+
   </div>
 </div>
 	  	 
 	  
 	  
-	  
+
 	  
 	  
 	  
 	  
 	  
     </div>
+	
+		<div style="text-align: center; margin: 2em 0;">
+  <button type="button" class="submit-button">SUBMIT</button>
+</div>
+
+
+
   </div>
 
 
