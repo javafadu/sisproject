@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Team Task Tracker</title>
+  <style>
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+}
+	
+
+
+.header-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1em;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between; /* Logo left, title right */
+  align-items: center;
+  gap: 1em;
+}
+
+.logo {
+  height: 50px;
+  width: auto;
+  margin-bottom: 0.5em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5em;
+  color: #333;
+  padding-top: 0.2em;
+  text-align: right;
+}
+
+
+
+    .tab-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .tab-header {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1em; /* Adjust spacing between tabs */
+  padding: 0.5em 0;
+}
+    .tab-button {
+      flex: 1;
+      padding: 1em;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      background: #e6e6e6;
+      border: none;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .tab-button.active {
+      background: #fff;
+      box-shadow: inset 0 -3px 6px rgba(0,0,0,0.1);
+      border-bottom: 3px solid #0078d4;
+      color: #0078d4;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 1em;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .task {
+      display: flex;
+      border: 1px solid #ddd;
+      margin-bottom: 1em;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .left {
+      width: 30%;
+      padding: 1em;
+      background-color: transparent;
+    }
+
+    .right {
+      width: 70%;
+      padding: 1em;
+      background-color: transparent;
+    }
+
+    .row {
+      margin-bottom: 0.8em;
+      padding: 0.5em;
+      border-radius: 4px;
+    }
+
+    .row.top {
+      background-color: #dbe7ff; /* Task title */
+      font-weight: bold;
+      color: #005a9c;
+    }
+
+    .row.middle {
+      background-color: #eef4ff; /* Description */
+    }
+
+    .row.bottom {
+      background-color: #f5f5f5; /* Checkbox */
+    }
+
+    .users {
+      font-style: italic;
+      color: #666;
+    }
+
+    a {
+      color: #0078d4;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    ul {
+      margin: 0.5em 0;
+      padding-left: 1.2em;
+    }
+
+    label {
+      display: block;
+      margin-top: 0.5em;
+    }
+	
+	
+	.footer {
+  background-color: #002b5c; /* IATA dark blue */
+  color: #ffffff;
+  padding: 0.5em 0;
+  font-size: 0.9em;
+  margin-top: 2em;
+}
+
+.footer-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0 1em;
+}
+
+.footer-logo {
+  height: 50px;
+  width: auto;
+}
+
+.footer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+
+	
+	
+	
+	
+  </style>
+</head>
+<body>
+
+
+<div class="header-wrapper">
+  <div class="header">
+    <img src="logo.png" alt="Logo" class="logo">
+    <h1>Operational Task Tracker</h1>
+  </div>
+</div>
+
+
+
+
+  <div class="tab-wrapper">
+    <div class="tab-header">
+      <button class="tab-button active" onclick="showTab('daily')">Daily Checks</button>
+      <button class="tab-button" onclick="showTab('weekly')">Weekly Checks</button>
+	  <button class="tab-button" onclick="showTab('adhoc')">Monthly/Adhoc Checks</button>
+    </div>
+
+    <div id="daily" class="tab-content active">
+	<!-- Task 1 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">1. Daily Email/Teams Review & Backlog Check</div>
+          <div class="row middle users">Assigned to: All Team</div>
+        </div>
+        <div class="right">
+          <div class="row top"></a></div>
+          <div class="row middle">
+      <p>Check all incoming emails/teams messages since the previous day and review backlog messages from:</p>
+      <ul>
+        <li>Engagement Team</li>
+		<li>Contributors</li>
+        <li>Stakeholders</li>
+        <li>Vendors</li>
+        <li>Active Desk</li>
+      </ul>
+      <p>Mailboxes: personal, Schedule</p>
+
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+
+
+      <!-- Task 2 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">2. Check Not-Matched Email Submissions</div>
+          <div class="row middle users">Assigned to: AB, PT, FO</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://scheduleis.iata.org/submissions/emails" target="_blank">Open Email Received Page</a></div>
+          <div class="row middle">
+            <p>If any issue is detected, identify why the received SSIM data via email was not ingested into the system.</p>
+      <p>Possible reasons:</p>
+      <ul>
+        <li>Unmatched Email Subject</li>
+        <li>Unmatched Attachment Name</li>
+        <li>System Failure</li>
+      </ul>
+      <p>If the issue is system-related, escalate to FO.</p>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+
+      <!-- Task 3 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">3. Check Missing Submissions</div>
+          <div class="row middle users">Assigned to: AB, PT</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://scheduleis.iata.org/submissions/calendar?status=missing" target="_blank">Open Missing Submissions</a></div>
+          <div class="row middle">
+            <p>Review missing submissions on the <a href="https://scheduleis.iata.org/submissions/calendar?status=missing" target="_blank">Submission Calendar</a> and <a href="https://app.powerbi.com/groups/82f41c44-3fb9-40e8-93e2-28abc8f0d823/reports/610835e9-dfc3-49b1-a804-533b0d4fc3d8/509e14d9b87d2db00844?experience=power-bi" target="_blank">Submission Dashboard</a>. Investigate why the expected SSIM data is not present.</p>
+      <p>Possible causes:</p>
+      <ul>
+        <li><strong>3a) Contributor SFTP / Travel Sky:</strong>  
+          <ul>
+            <li>File not uploaded to the server</li>
+            <li>System failed to ingest due to incorrect configuration or technical issue</li>
+          </ul>
+        </li>
+        <li><strong>3b) Emails:</strong>  
+          <ul>
+            <li>Email stuck in inbox</li>
+            <li>Unmatched sender email address</li>
+            <li>System-related issue</li>
+          </ul>
+        </li>
+        <li><strong>3c) IATA SFTP / SchedConnect:</strong>  
+          <ul>
+            <li>Unmatched file name</li>
+            <li>System-related issue</li>
+          </ul>
+        </li>
+      </ul>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+
+      <!-- Task 4 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">4. Travel Sky Server</div>
+          <div class="row middle users">Assigned to: AB</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://scheduleis.iata.org/submissions/deliveries?keyword=&contributor=&submission=686e6b9951548d5213f4d1ca&submission=684991c30511cd2e3dbdef0a&submission=68252758f30fbc4ea9cbc84c&submission=677d3a37202db854515a37c5&dataFormat=&dataType=&statusOption=&publishStatusOption=&mergeStatusOption=&receivedFrom=2025-09-26T00%3A00%3A00Z" target="_blank">Open TravelSY Submissions</a></div>
+          <div class="row middle">
+            <p>Retrieve and Match button for missing ones</p>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+
+      <!-- Task 5 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">5. Review SSIM Submissions with Errors(Ready to Publish)</div>
+          <div class="row middle users">Assigned to: AB, PT</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://scheduleis.iata.org/submissions/deliveries?keyword=&contributor=&submission=&dataFormat=&dataType=&statusOption=&publishStatusOption=ready-to-publish&mergeStatusOption=&receivedFrom=2025-09-26T00%3A00%3A00Z" target="_blank">Ready To Publish Submissions</a></div>
+          <div class="row middle">
+            <p>Check SSIM submissions flagged with errors and investigate related flight numbers.</p>
+      <p>Possible causes:</p>
+      <ul>
+        <li>Incorrect data in the SSIM file</li>
+        <li>Reference data mismatch</li> 
+		<li>System-related issue</li>
+
+      </ul>
+      <p>Actions:</p>
+      <ul>
+        <li>Decide whether to publish or stop processing</li>
+        <li>Contact the contributor if clarification is needed</li>
+        <li>If errors persist, add the submission to the Monitoring List</li>
+      </ul>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+	  
+      <!-- Task 6 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">6. Submissions Stuck on Ready-to-Merge</div>
+          <div class="row middle users">Assigned to: AB, PT, FO</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://scheduleis.iata.org/submissions/deliveries?keyword=&contributor=&submission=&dataFormat=&dataType=&statusOption=&publishStatusOption=&mergeStatusOption=ready-to-merge&receivedFrom=2025-09-26T00%3A00%3A00Z" target="_blank">Ready To Publish Submissions</a></div>
+          <div class="row middle">
+            <p>Investigate SSIM submissions that remain stuck in the "Ready-to-Merge" state.</p>
+      <p>Possible reasons:</p>
+      <ul>
+        <li>Future release date in the SSIM file</li>
+        <li>System-related issue</li>
+      </ul>
+      <p>Actions:</p>
+      <ul>
+        <li>If the release date is incorrect:  
+          <ul>
+            <li>Correct the release date</li>
+            <li>Update the Creation Time</li>
+            <li>Manually upload the SSIM</li>
+          </ul>
+        </li>
+        <li>If the issue is system-related:  
+          <ul>
+            <li>Escalate to FO</li>
+          </ul>
+        </li>
+      </ul>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+	
+			 <!-- Task 7 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">7. ODS-Staging-Fact Dashboard</div>
+          <div class="row middle users">Assigned to: FO</div>
+        </div>
+        <div class="right">
+          <div class="row top"></a></div>
+          <div class="row middle">
+      <p>Check it is up-to-date weekdays 07:00 YUL Time and 14:00 YUL Time <a href="https://app.powerbi.com/groups/82f41c44-3fb9-40e8-93e2-28abc8f0d823/reports/8cd7845d-5a49-4902-9d90-1afbd25816a5/d72915f0ae92a00a2d02?experience=power-bi" target="_blank"> ODS-Staging-Fact PROD Dashboard </a> </p>
+      <ul>
+	    <li>Check It is auto updated or not</li>
+        <li>Check Airline Numbers with FACT_SCHEDULES</li>
+      </ul>
+      <p>Failure: any refresh failure check inbox and manually update</p>
+
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+	
+
+
+
+
+
+
+
+
+
+
+	  
+	  
+	  
+	  
+    </div>
+
+    <div id="weekly" class="tab-content">
+     
+	 <!-- Task 1 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">1. Update Close-Out Comparison Dashboard</div>
+          <div class="row middle users">Assigned to: FO</div>
+        </div>
+        <div class="right">
+          <div class="row top"></a></div>
+          <div class="row middle">
+      <p>After weekly close-out update check (auto 19:00 UTC on Mondays) the <a href="https://app.powerbi.com/groups/82f41c44-3fb9-40e8-93e2-28abc8f0d823/reports/c6bc5db2-c167-493d-8e11-02bca8dfdaea/d72915f0ae92a00a2d02?experience=power-bi" target="_blank"> Close-Out Comparison Dashboard </a> </p>
+      <ul>
+	    <li>Check It is auto updated or not</li>
+        <li>Check Airline Numbers with FACT_SCHEDULES</li>
+      </ul>
+      <p>Failure: any refresh failure check inbox and manually update</p>
+
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+	  
+      <!-- Task 2 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">2. Check Close-Out Comparison Dashboard</div>
+          <div class="row middle users">Assigned to: AB, PT</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://app.powerbi.com/groups/82f41c44-3fb9-40e8-93e2-28abc8f0d823/reports/c6bc5db2-c167-493d-8e11-02bca8dfdaea/d72915f0ae92a00a2d02?experience=power-bi" target="_blank">Close-Out Comparison Dashboard</a></div>
+          <div class="row middle">
+            <p>Compare the PROD and OAG volumes.</p>
+      <p>Possible Checks:</p>
+      <ul>
+        <li>Next Month Total Flight Numbers per Airline</li>
+        <li>Next Month Total Seat Numbers per Airline</li>
+		<li>Service Type Discrepancy Check</li>
+        <li>Period To / Flight Periods Check</li>
+		<li>Report Missing Flight Numbers and Service Types to FO, MV</li>
+      </ul>
+      <p>If the issue is system-related, escalate to FO.</p>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+	  
+	  
+	  <!-- Task 3 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">3. Check Distribution Failures</div>
+          <div class="row middle users">Assigned to: AB, PT</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://scheduleis.iata.org/distributions/files?fileType=&timeKind=&serviceType=&distributionStatus=failed" target="_blank">Failed Distributions</a></div>
+          <div class="row middle">
+      <p>Review distribution logs and alerts to identify any failed distributions.</p>
+      <p>Possible causes:</p>
+      <ul>
+        <li>Incorrect configuration</li>
+        <li>Expired Public-Key / Private-Key pair</li>
+        <li>System-related issue</li>
+      </ul>
+      <p>If the issue is system-related, escalate to FO.</p>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+	  
+	  
+	  <!-- Task 4 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">4. Check Inbound Schedule Data Journey</div>
+          <div class="row middle users">Assigned to: FO, MV</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://app.powerbi.com/groups/82f41c44-3fb9-40e8-93e2-28abc8f0d823/reports/8cd7845d-5a49-4902-9d90-1afbd25816a5/d72915f0ae92a00a2d02?experience=power-bi" target="_blank">Data Quality ODS-Staging-FACT / Flight Radar 24</a></div>
+          <div class="row middle">
+      <p>Compare data across ODS → Staging → FACT layers to identify inconsistencies in schedule data quality.</p>
+      <p>Possible issues:</p>
+      <ul>
+        <li>IVI duplication in FACT</li>
+        <li>Overwriting existing flight records in FACT</li>
+        <li>Data not merging correctly</li>
+        <li>Incorrect submission configuration</li>
+      </ul>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+
+
+<!-- Task 5 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">5. Check Database Row Quality</div>
+          <div class="row middle users">Assigned to: MV</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://app.powerbi.com/groups/82f41c44-3fb9-40e8-93e2-28abc8f0d823/reports/610835e9-dfc3-49b1-a804-533b0d4fc3d8/509e14d9b87d2db00844?experience=power-bi" target="_blank">Submission Dashboard</a></div>
+          <div class="row middle">
+      <p>Review row counts across key database layers and detect any abnormalities compared to previous close-outs.</p>
+      <p>Layers to check:</p>
+      <ul>
+        <li>ODS</li>
+        <li>Staging</li>
+        <li>FACT</li>
+        <li>FACT_DIRECT</li>
+        <li>PUB_SSIM</li>
+        <li>Weekly</li>
+        <li>Daily</li>
+      </ul>
+      <p>Flag any unexpected drops, spikes, or inconsistencies for further investigation.</p>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+
+<!-- Task 6 -->
+      <div class="task">
+        <div class="left">
+          <div class="row top">6. Check Shared Schemas on Snowflake</div>
+          <div class="row middle users">Assigned to: MV</div>
+        </div>
+        <div class="right">
+          <div class="row top">Shared Scheams on the SNOWFLAKE</div>
+          <div class="row middle">
+      <p>Verify that shared schemas on Snowflake are up-to-date.</p>
+      <p>If any schema is outdated:</p>
+      <ul>
+        <li>Go to the SYSTEM page</li>
+        <li>Click the <strong>Process Shared Schema</strong> button</li>
+      </ul>
+      <p>Ensure all shared objects are refreshed and synchronized.</p>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>
+
+
+
+	
+    </div>
+	
+	
+	<div id="adhoc" class="tab-content">
+      
+	  
+	 <!-- Task 1 -->
+	 <div class="task">
+        <div class="left">
+          <div class="row top">1. Check Airport Standard MCT</div>
+          <div class="row middle users">Assigned to: PT</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="https://scheduleis.iata.org/submissions/687fa78e693383b399ef7ee2" target="_blank"> IATA Airport Standards - MCT Submission</a></div>
+          <div class="row middle">
+      <p>On the first Monday of each month, verify the receipt of the Airport Standard MCT file.</p>
+      <p>Steps:</p>
+      <ul>
+        <li>Check if the file has been received</li>
+        <li>If received, review for errors and warnings</li>
+        <li>If major issues are found, report to MV or FO</li>
+      </ul>
+
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div> 
+	  
+	  
+	  <!-- Task 2 -->
+	 <div class="task">
+        <div class="left">
+          <div class="row top">2. Snowflake - AWS Cost Review</div>
+          <div class="row middle users">Assigned to: MV</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="#" target="_blank"> The link of the Cost Report</a></div>
+          <div class="row middle">
+      <p>Analyze the Snowflake and AWS costs for ScheduleIS</p>
+      <p>Steps:</p>
+      <ul>
+        <li>Any increase or decrease based on the processed data</li>
+        <li>Potantial cost-cutting strategies</li>
+        <li>Inform Bogdan for any inconsistency</li>
+      </ul>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>  
+	  
+	  
+	  <!-- Task 3 -->
+	 <div class="task">
+        <div class="left">
+          <div class="row top">3. Bugs and Open Tickets (with Active Desk)</div>
+          <div class="row middle users">Assigned to: MV</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="#" target="_blank"> Bugs in the Jira</a></div>
+          <div class="row middle">
+      <p>Monitor Bugs and Tickets with Active Desk</p>
+      <p>Steps:</p>
+      <ul>
+        <li>Weekly Meeting</li>
+        <li>Monthly Meeting</li>
+        <li>SLA Monitoring</li>
+      </ul>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>  
+	  
+	  
+	   <!-- Task 4 -->
+	 <div class="task">
+        <div class="left">
+          <div class="row top">4. ScheduleIS Enhancement</div>
+          <div class="row middle users">Assigned to: FO, MV</div>
+        </div>
+        <div class="right">
+          <div class="row top"><a href="#" target="_blank"> Link</a></div>
+          <div class="row middle">
+      <p>New Features or Enhancement for Existing Features</p>
+      <p>Possible:</p>
+      <ul>
+        <li>Error -> Warning</li>
+        <li>New validation rules</li>
+        <li>Reference Data Updates</li>
+		<li>SSIM Manuel Check</li>
+      </ul>
+          </div>
+          <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+        </div>
+      </div>  
+	  
+	  
+<!-- Task 5 -->
+<div class="task">
+  <div class="left">
+    <div class="row top">5. Industry Notifications</div>
+    <div class="row middle users">Assigned to: FO</div>
+  </div>
+  <div class="right">
+    <div class="row top">
+      <a href="https://iataonline.sharepoint.com/sites/Schedule/Shared%20Documents/General/Solution%20Development%20Track/Industry%20Notifications/Industry%20Notifications.xlsx?web=1" target="_blank">Industry Notification Excel</a>
+    </div>
+    <div class="row middle">
+      <p>When a new industry notification is received, update the Excel file accordingly.</p>
+      <p>Steps:</p>
+      <ul>
+        <li>Update the Excel file</li>
+        <li>Inform the Schedule Team</li>
+        <li>Verify if the Reference Data is up-to-date</li>
+        <li>If outdated, immediately update the Reference Data</li>
+      </ul>
+    </div>
+    <div class="row bottom"><label><input type="checkbox"> Task Completed</label></div>
+  </div>
+</div>
+	  	 
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+    </div>
+  </div>
+
+
+<footer class="footer">
+  <div class="footer-content">
+    <img src="iata-logo.svg" alt="IATA Logo" class="footer-logo">
+    <div class="footer-text">
+      <p class="mission">Our mission is to represent, lead and serve the airline industry</p>
+      <p class="copyright">© International Air Transport Association (IATA) 2025. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
